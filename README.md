@@ -114,12 +114,12 @@ flowchart TB
 
 Instantiate the module with:
 
-    add-module ghcr.io/nethserver/visitors:latest 1
+    add-module ghcr.io/nethesis/visitors:latest 1
 
 The output of the command will return the instance name.
 Output example:
 
-    {"module_id": "visitors1", "image_name": "visitors", "image_url": "ghcr.io/nethserver/visitors:latest"}
+    {"module_id": "visitors1", "image_name": "visitors", "image_url": "ghcr.io/nethesis/visitors:latest"}
 
 ## Configure
 
