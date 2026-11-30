@@ -25,7 +25,8 @@
     "try_different_words": "Try different or fewer words.",
     "type_to_confirm": "Type '{name}' to confirm",
     "optional": "Optional",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "details": "Details"
   },
   "login": {
     "title": "Sign in",

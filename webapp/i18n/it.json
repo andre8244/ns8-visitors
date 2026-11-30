@@ -25,7 +25,8 @@
     "try_different_words": "Prova con parole diverse o meno parole.",
     "type_to_confirm": "Digita '{name}' per confermare",
     "optional": "Facoltativo",
-    "breadcrumb": "Percorso di navigazione"
+    "breadcrumb": "Percorso di navigazione",
+    "details": "Dettagli"
   },
   "login": {
     "title": "Accedi",

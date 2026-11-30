@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+  NeButton,
   NeDropdown,
   NeTable,
   NeTableBody,
@@ -9,7 +10,8 @@ import {
   NeTableRow,
   type NeDropdownItem
 } from '@nethesis/vue-components'
-import { faPenToSquare, faTrash } from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { faEye, faPenToSquare, faTrash } from '@fortawesome/free-solid-svg-icons'
 import { useI18n } from 'vue-i18n'
 import type { EventSummary } from '~~/shared/types/admin'
 
@@ -49,6 +51,13 @@ function menuItems(event: EventSummary): NeDropdownItem[] {
         </NeTableCell>
         <NeTableCell :data-label="t('common.actions')">
           <div class="-ml-2.5 flex gap-2 md:ml-0 md:justify-end">
+            <!-- the page of the event, also linked from its name -->
+            <NeButton kind="tertiary" :aria-label="`${t('common.details')} ${event.name}`" @click="navigateTo(`/admin/events/${event.id}`)">
+              <template #prefix>
+                <FontAwesomeIcon :icon="faEye" class="h-4 w-4" aria-hidden="true" />
+              </template>
+              {{ t('common.details') }}
+            </NeButton>
             <NeDropdown :items="menuItems(event)" align-to-right :open-menu-aria-label="t('common.open_menu')" />
           </div>
         </NeTableCell>
