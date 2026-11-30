@@ -24,7 +24,8 @@
     "try_changing_filters": "Try changing your search filters.",
     "try_different_words": "Try different or fewer words.",
     "type_to_confirm": "Type '{name}' to confirm",
-    "optional": "Optional"
+    "optional": "Optional",
+    "breadcrumb": "Breadcrumb"
   },
   "login": {
     "title": "Sign in",
@@ -260,7 +261,6 @@
     "no_past_events": "No past events",
     "cannot_load": "Cannot load events",
     "cannot_load_event": "Cannot load event",
-    "back_to_events": "Go to Events",
     "event_not_found": "Event not found",
     "event_not_found_description": "The event may have been deleted."
   },

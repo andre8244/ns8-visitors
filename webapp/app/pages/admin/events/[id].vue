@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { NeButton, NeEmptyState, NeInlineNotification, NeLink, NePaginator, NeTextInput } from '@nethesis/vue-components'
+import { NeButton, NeEmptyState, NeInlineNotification, NePaginator, NeTextInput } from '@nethesis/vue-components'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faArrowLeft, faCircleArrowUp, faCirclePlus, faMagnifyingGlass, faUsers } from '@fortawesome/free-solid-svg-icons'
+import { faCircleArrowUp, faCirclePlus, faMagnifyingGlass, faUsers } from '@fortawesome/free-solid-svg-icons'
 import { useI18n } from 'vue-i18n'
 import type { EventGuest } from '~~/shared/types/admin'
 
@@ -78,10 +78,12 @@ function onRemoved() {
 
 <template>
   <div>
-    <NeLink href="/admin/events" class="mb-6 inline-flex items-center gap-2" @click.prevent="navigateTo('/admin/events')">
-      <FontAwesomeIcon :icon="faArrowLeft" class="h-4 w-4" aria-hidden="true" />
-      {{ t('events.back_to_events') }}
-    </NeLink>
+    <PageBreadcrumb
+      :section="t('events.title')"
+      to="/admin/events"
+      :current="details?.event.name"
+      :loading="!details && !error && !notFound"
+    />
     <NeEmptyState
       v-if="notFound"
       :icon="faMagnifyingGlass"

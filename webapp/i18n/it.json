@@ -24,7 +24,8 @@
     "try_changing_filters": "Prova a modificare i filtri di ricerca.",
     "try_different_words": "Prova con parole diverse o meno parole.",
     "type_to_confirm": "Digita '{name}' per confermare",
-    "optional": "Facoltativo"
+    "optional": "Facoltativo",
+    "breadcrumb": "Percorso di navigazione"
   },
   "login": {
     "title": "Accedi",
@@ -260,7 +261,6 @@
     "no_past_events": "Nessun evento passato",
     "cannot_load": "Impossibile caricare gli eventi",
     "cannot_load_event": "Impossibile caricare l'evento",
-    "back_to_events": "Vai agli Eventi",
     "event_not_found": "Evento non trovato",
     "event_not_found_description": "L'evento potrebbe essere stato eliminato."
   },
