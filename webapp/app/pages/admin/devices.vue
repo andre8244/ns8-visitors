@@ -115,7 +115,7 @@ function onRevoked() {
     </DevicesTable>
     <CreateDeviceDrawer :is-shown="createShown" @close="createShown = false" @created="onCreated" />
     <PairingCodeModal :pairing="pairing" @close="pairing = null" />
-    <ConfirmDeleteModal
+    <ConfirmModal
       :visible="!!revokeDevice"
       :title="t('devices.revoke_tablet')"
       :description="t('devices.revoke_description', { name: revokeDevice?.name ?? '' })"

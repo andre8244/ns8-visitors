@@ -166,7 +166,7 @@ function onRemoved() {
         @close="importShown = false"
         @imported="onImported"
       />
-      <ConfirmDeleteModal
+      <ConfirmModal
         :visible="!!removeGuest"
         :title="t('guests.remove_guest')"
         :description="t('guests.remove_guest_description', { name: removeGuest ? fullName(removeGuest) : '' })"

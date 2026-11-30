@@ -21,21 +21,25 @@ const { visits, total, loading, error, reload } = useVisits(() => ({
   page: page.value,
   pageSize: pageSize.value
 }))
-const { actionError, checkOut, personDeleted } = useVisitActions(reload)
+const { checkedOut, personDeleted } = useVisitActions(reload)
 const { exporting, exportError, exportCsv } = useVisitsExport()
 
 watch(debouncedFilters, () => (page.value = 1))
 
 const filtered = computed(() => Object.values(filters.value).some(Boolean))
-const pageError = computed(() => error.value || actionError.value || exportError.value)
+const pageError = computed(() => error.value || exportError.value)
 const pageErrorTitle = computed(() => {
-  if (error.value) return t('register.cannot_load')
-  if (exportError.value) return t('register.cannot_export')
-  return t('visits.cannot_check_out')
+  return error.value ? t('register.cannot_load') : t('register.cannot_export')
 })
 
 const detailsVisit = shallowRef<Visit | null>(null)
 const deleteVisit = shallowRef<Visit | null>(null)
+const checkOutVisit = shallowRef<Visit | null>(null)
+
+function onCheckedOut(name: string) {
+  checkOutVisit.value = null
+  checkedOut(name)
+}
 
 function resetFilters() {
   filters.value = { ...emptyFilters }
@@ -82,7 +86,7 @@ function onDeleted(name: string) {
       :loading="loading"
       mode="register"
       @details="detailsVisit = $event"
-      @check-out="checkOut"
+      @check-out="checkOutVisit = $event"
       @delete-person="deleteVisit = $event"
     >
       <template #paginator>
@@ -102,6 +106,7 @@ function onDeleted(name: string) {
       </template>
     </VisitsTable>
     <VisitDetailsDrawer :visit="detailsVisit" @close="detailsVisit = null" />
+    <CheckOutModal :visit="checkOutVisit" @close="checkOutVisit = null" @done="onCheckedOut" />
     <DeletePersonModal :visit="deleteVisit" @close="deleteVisit = null" @deleted="onDeleted" />
   </div>
 </template>

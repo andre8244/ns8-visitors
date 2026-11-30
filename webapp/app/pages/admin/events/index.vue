@@ -105,7 +105,7 @@ function onDeleted() {
     />
     <EventsTable v-else-if="!error" :events="events" :loading="loading" @edit="openEdit" @delete="deleteEvent = $event" />
     <EventDrawer :is-shown="drawerShown" :event="editEvent" @close="drawerShown = false" @saved="onSaved" />
-    <ConfirmDeleteModal
+    <ConfirmModal
       :visible="!!deleteEvent"
       :title="t('events.delete_event')"
       :description="t('events.delete_event_description', { name: deleteEvent?.name ?? '' })"

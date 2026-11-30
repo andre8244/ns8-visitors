@@ -132,6 +132,8 @@
       "auto": "automatic"
     },
     "check_out": "Record check-out",
+    "check_out_description": "The check-out of {name} will be recorded with the current time.",
+    "record": "Record",
     "details": "Details",
     "delete_person": "Delete personal data",
     "in_office": "In the office",

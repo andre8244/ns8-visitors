@@ -9,13 +9,19 @@ const REFRESH_MS = 30_000
 
 const { t } = useI18n()
 const { visits, loading, error, reload } = useVisits(() => ({ present: 'true', page: 1, pageSize: 100 }))
-const { actionError, checkOut, personDeleted } = useVisitActions(reload)
+const { checkedOut, personDeleted } = useVisitActions(reload)
 
 // Visitors arrive at the tablet while the page is open
 useIntervalFn(reload, REFRESH_MS)
 
 const detailsVisit = shallowRef<Visit | null>(null)
 const deleteVisit = shallowRef<Visit | null>(null)
+const checkOutVisit = shallowRef<Visit | null>(null)
+
+function onCheckedOut(name: string) {
+  checkOutVisit.value = null
+  checkedOut(name)
+}
 
 function onDeleted(name: string) {
   deleteVisit.value = null
@@ -27,10 +33,10 @@ function onDeleted(name: string) {
   <div>
     <PageHeader :title="t('present.title')" :description="t('present.description')" />
     <NeInlineNotification
-      v-if="error || actionError"
+      v-if="error"
       kind="error"
-      :title="error ? t('present.cannot_load') : t('visits.cannot_check_out')"
-      :description="error || actionError"
+      :title="t('present.cannot_load')"
+      :description="error"
       class="mb-6"
     />
     <NeEmptyState
@@ -46,10 +52,11 @@ function onDeleted(name: string) {
       :loading="loading"
       mode="present"
       @details="detailsVisit = $event"
-      @check-out="checkOut"
+      @check-out="checkOutVisit = $event"
       @delete-person="deleteVisit = $event"
     />
     <VisitDetailsDrawer :visit="detailsVisit" @close="detailsVisit = null" />
+    <CheckOutModal :visit="checkOutVisit" @close="checkOutVisit = null" @done="onCheckedOut" />
     <DeletePersonModal :visit="deleteVisit" @close="deleteVisit = null" @deleted="onDeleted" />
   </div>
 </template>

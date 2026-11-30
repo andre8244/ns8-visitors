@@ -40,21 +40,11 @@ export function useVisits(query: () => VisitQuery) {
 // Actions on a visit shared by the pages that list visits
 export function useVisitActions(onChange: () => void) {
   const { t } = useI18n()
-  const { api, errorText } = useApi()
   const { showSuccess } = useToasts()
-  const actionError = shallowRef('')
 
-  async function checkOut(visit: Visit) {
-    actionError.value = ''
-    try {
-      await api(`/api/admin/visits/${visit.id}/check-out`, { method: 'POST' })
-      showSuccess(t('visits.checked_out'), t('visits.checked_out_description', { name: fullName(visit) }))
-    } catch (err) {
-      // 409: closed meanwhile, from the tablet or by the automatic check-out
-      if (errorStatus(err) !== 409) {
-        actionError.value = errorText(err)
-      }
-    }
+  // After the check-out confirmed in CheckOutModal
+  function checkedOut(name: string) {
+    showSuccess(t('visits.checked_out'), t('visits.checked_out_description', { name }), { afterDialog: true })
     onChange()
   }
 
@@ -63,5 +53,5 @@ export function useVisitActions(onChange: () => void) {
     onChange()
   }
 
-  return { actionError, checkOut, personDeleted }
+  return { checkedOut, personDeleted }
 }

@@ -1,16 +1,23 @@
 <script setup lang="ts">
-import { NeInlineNotification, NeModal } from '@nethesis/vue-components'
+import { NeInlineNotification, NeModal, type ModalKind } from '@nethesis/vue-components'
 import { useI18n } from 'vue-i18n'
 
-// Delete item modal pattern: the parent runs the deletion in the action prop
-const props = defineProps<{
-  visible: boolean
-  title: string
-  description: string
-  errorTitle: string
-  confirmLabel?: string
-  action: () => Promise<void>
-}>()
+// Confirmation of an action, as the Delete item modal pattern: the parent
+// runs the action in the action prop. By default a deletion: a warning with a
+// danger button
+const props = withDefaults(
+  defineProps<{
+    visible: boolean
+    title: string
+    description: string
+    errorTitle: string
+    confirmLabel?: string
+    kind?: ModalKind
+    primaryButtonKind?: 'primary' | 'danger'
+    action: () => Promise<void>
+  }>(),
+  { confirmLabel: undefined, kind: 'warning', primaryButtonKind: 'danger' }
+)
 const emit = defineEmits<{ close: []; done: [] }>()
 
 const { t } = useI18n()
@@ -54,10 +61,10 @@ async function confirm() {
 <template>
   <NeModal
     :visible="visible"
-    kind="warning"
+    :kind="kind"
     :title="shownTitle"
     :primary-label="confirmLabel ?? t('common.delete')"
-    primary-button-kind="danger"
+    :primary-button-kind="primaryButtonKind"
     :primary-button-disabled="running"
     :primary-button-loading="running"
     :cancel-label="t('common.cancel')"

@@ -132,6 +132,8 @@
       "auto": "automatica"
     },
     "check_out": "Registra uscita",
+    "check_out_description": "L'uscita di {name} verrà registrata con l'ora attuale.",
+    "record": "Registra",
     "details": "Dettagli",
     "delete_person": "Elimina dati personali",
     "in_office": "In sede",
