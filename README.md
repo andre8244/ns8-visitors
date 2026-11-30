@@ -8,8 +8,9 @@ used on a tablet at the office entrance.
   search their name and sign. The tablet is paired by an admin and can only
   register check-ins and check-outs.
 - **admin**: members of an LDAP group see a dashboard with the counts of
-  visits, events and tablets, and manage events and guest lists, the
-  privacy notice versions, the paired tablets and the register. On the
+  visits, events and tablets and the visitors in the office, whose
+  check-out the reception can record, and manage events and guest lists,
+  the privacy notice versions, the paired tablets and the register. On the
   first start the application publishes a default notice, in Italian,
   that the admins can replace with a new version.
 
