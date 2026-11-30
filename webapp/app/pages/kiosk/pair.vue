@@ -17,6 +17,11 @@ const codeError = shallowRef('')
 const pairing = shallowRef(false)
 const error = shallowRef('')
 const codeRef = ref()
+const descriptionId = useId()
+
+onMounted(() => {
+  if (!adminSession.value) focusFirstField(codeRef)
+})
 
 async function pair() {
   error.value = ''
@@ -42,7 +47,7 @@ async function pair() {
 
 <template>
   <NeCard :title="t('kiosk.pair_title')" class="mx-auto max-w-md">
-    <p class="mb-6">{{ t('kiosk.pair_description') }}</p>
+    <p :id="descriptionId" class="mb-6">{{ t('kiosk.pair_description') }}</p>
     <NeInlineNotification
       v-if="adminSession"
       kind="warning"
@@ -56,6 +61,7 @@ async function pair() {
         v-model="code"
         :label="t('kiosk.pairing_code')"
         :invalid-message="codeError"
+        :aria-describedby="descriptionId"
         autocomplete="off"
         autocapitalize="characters"
         spellcheck="false"

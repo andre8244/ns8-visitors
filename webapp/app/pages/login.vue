@@ -7,7 +7,7 @@ const { fetch: fetchSession, user } = useUserSession()
 
 // The session of this browser, when it is a paired tablet: signing in
 // replaces it
-fetchSession()
+const sessionLoaded = fetchSession()
 const pairedTablet = computed(() => user.value?.kind === 'kiosk')
 
 const username = ref('')
@@ -18,6 +18,11 @@ const loading = ref(false)
 const usernameRef = ref()
 const passwordRef = ref()
 const error = ref('')
+
+onMounted(async () => {
+  await sessionLoaded.catch(() => {})
+  if (!pairedTablet.value) focusFirstField(usernameRef)
+})
 
 function validate() {
   usernameError.value = username.value.trim() ? '' : t('login.enter_username')
