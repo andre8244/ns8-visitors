@@ -19,6 +19,8 @@ const errors = ref({ name: '', startDate: '', endDate: '' })
 const saving = shallowRef(false)
 const saveError = shallowRef('')
 const nameRef = ref()
+const startDateRef = ref()
+const endDateRef = ref()
 
 const editing = computed(() => !!props.event)
 
@@ -46,6 +48,11 @@ function validate() {
     startDate: startDate.value ? '' : t('events.enter_start_date'),
     endDate: !endDate.value ? t('events.enter_end_date') : endDate.value < startDate.value ? t('events.end_before_start') : ''
   }
+  focusFirstInvalid([
+    [errors.value.name, nameRef],
+    [errors.value.startDate, startDateRef],
+    [errors.value.endDate, endDateRef]
+  ])
   return !Object.values(errors.value).some(Boolean)
 }
 
@@ -88,6 +95,7 @@ async function save() {
           :disabled="saving"
         />
         <NeDatePicker
+          ref="startDateRef"
           :model-value="startDate"
           :label="t('events.start_date')"
           :clearable="false"
@@ -98,6 +106,7 @@ async function save() {
           @update:model-value="updateStartDate"
         />
         <NeDatePicker
+          ref="endDateRef"
           :model-value="endDate"
           :label="t('events.end_date')"
           :clearable="false"

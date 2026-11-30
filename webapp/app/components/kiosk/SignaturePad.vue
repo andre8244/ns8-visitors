@@ -48,6 +48,13 @@ function clearPad() {
   pad?.clear()
   update()
 }
+
+// The form moves the focus here when the signature is missing: the canvas
+// is not in the tab order, it only takes the focus by script
+function focus() {
+  canvas.value?.focus()
+}
+defineExpose({ focus })
 </script>
 
 <template>
@@ -58,6 +65,7 @@ function clearPad() {
       class="h-56 w-full touch-none rounded-md bg-white ring-1"
       :class="invalidMessage ? 'ring-rose-500 dark:ring-rose-400' : 'ring-gray-300 dark:ring-gray-500'"
       role="img"
+      tabindex="-1"
       :aria-label="label"
     />
     <div class="mt-2 flex items-center justify-between gap-4">

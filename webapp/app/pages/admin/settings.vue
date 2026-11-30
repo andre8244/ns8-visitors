@@ -42,12 +42,19 @@ async function load() {
 }
 load()
 
+const retentionRef = ref()
+const autoCheckoutRef = ref()
+
 function validate() {
   const months = Number(form.value.retentionMonths)
   errors.value = {
     retentionMonths: Number.isInteger(months) && months >= 1 && months <= 120 ? '' : t('settings.enter_retention'),
     autoCheckoutTime: /^([01]\d|2[0-3]):[0-5]\d$/.test(form.value.autoCheckoutTime) ? '' : t('settings.enter_time')
   }
+  focusFirstInvalid([
+    [errors.value.retentionMonths, retentionRef],
+    [errors.value.autoCheckoutTime, autoCheckoutRef]
+  ])
   return !Object.values(errors.value).some(Boolean)
 }
 
@@ -80,6 +87,7 @@ async function save() {
     <form v-else novalidate class="max-w-3xl space-y-8" @submit.prevent="save">
       <FormLayout :title="t('settings.data_retention')">
         <NeTextInput
+          ref="retentionRef"
           v-model="form.retentionMonths"
           type="number"
           min="1"
@@ -93,6 +101,7 @@ async function save() {
       <hr class="border-layout-divider" />
       <FormLayout :title="t('settings.automatic_check_out')">
         <NeDatePicker
+          ref="autoCheckoutRef"
           :model-value="form.autoCheckoutTime"
           type="time"
           :minute-step="15"

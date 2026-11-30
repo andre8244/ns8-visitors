@@ -16,11 +16,13 @@ const code = shallowRef('')
 const codeError = shallowRef('')
 const pairing = shallowRef(false)
 const error = shallowRef('')
+const codeRef = ref()
 
 async function pair() {
   error.value = ''
   const value = code.value.replace(/\s/g, '').toUpperCase()
   codeError.value = /^[A-Z0-9]{8}$/.test(value) ? '' : t('kiosk.enter_code')
+  focusFirstInvalid([[codeError.value, codeRef]])
   if (codeError.value) return
   pairing.value = true
   try {
@@ -50,6 +52,7 @@ async function pair() {
     />
     <form class="space-y-6" novalidate @submit.prevent="pair">
       <NeTextInput
+        ref="codeRef"
         v-model="code"
         :label="t('kiosk.pairing_code')"
         :invalid-message="codeError"

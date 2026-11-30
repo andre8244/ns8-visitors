@@ -13,6 +13,7 @@ const text = shallowRef('')
 const textError = shallowRef('')
 const publishing = shallowRef(false)
 const publishError = shallowRef('')
+const textRef = ref()
 
 function onShow() {
   text.value = props.currentText
@@ -22,6 +23,7 @@ function onShow() {
 
 async function publish() {
   textError.value = text.value.trim() ? '' : t('notice.enter_text')
+  focusFirstInvalid([[textError.value, textRef]])
   if (textError.value) return
   publishing.value = true
   publishError.value = ''
@@ -47,6 +49,7 @@ async function publish() {
     <form novalidate @submit.prevent="publish">
       <div class="space-y-6">
         <NeTextArea
+          ref="textRef"
           v-model="text"
           :label="t('notice.text')"
           :helper-text="t('notice.text_helper')"

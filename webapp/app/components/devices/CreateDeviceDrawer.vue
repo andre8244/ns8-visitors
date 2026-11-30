@@ -24,6 +24,7 @@ function onShow() {
 
 async function create() {
   nameError.value = name.value.trim() ? '' : t('devices.enter_name')
+  focusFirstInvalid([[nameError.value, nameRef]])
   if (nameError.value) return
   saving.value = true
   saveError.value = ''

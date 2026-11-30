@@ -13,6 +13,8 @@ const errors = ref({ firstName: '', lastName: '', company: '' })
 const saving = shallowRef(false)
 const saveError = shallowRef('')
 const firstNameRef = ref()
+const lastNameRef = ref()
+const companyRef = ref()
 
 function onShow() {
   guest.value = { firstName: '', lastName: '', company: '' }
@@ -28,6 +30,11 @@ function validate() {
     lastName: lastName.trim() ? '' : t('guests.enter_last_name'),
     company: company.trim() ? '' : t('guests.enter_company')
   }
+  focusFirstInvalid([
+    [errors.value.firstName, firstNameRef],
+    [errors.value.lastName, lastNameRef],
+    [errors.value.company, companyRef]
+  ])
   return !Object.values(errors.value).some(Boolean)
 }
 
@@ -63,8 +70,8 @@ async function add() {
           :invalid-message="errors.firstName"
           :disabled="saving"
         />
-        <NeTextInput v-model="guest.lastName" :label="t('visits.last_name')" :invalid-message="errors.lastName" :disabled="saving" />
-        <NeTextInput v-model="guest.company" :label="t('visits.company')" :invalid-message="errors.company" :disabled="saving" />
+        <NeTextInput ref="lastNameRef" v-model="guest.lastName" :label="t('visits.last_name')" :invalid-message="errors.lastName" :disabled="saving" />
+        <NeTextInput ref="companyRef" v-model="guest.company" :label="t('visits.company')" :invalid-message="errors.company" :disabled="saving" />
         <NeInlineNotification v-if="saveError" kind="error" :title="t('guests.cannot_add_guest')" :description="saveError" />
       </div>
       <hr class="border-layout-divider my-8" />

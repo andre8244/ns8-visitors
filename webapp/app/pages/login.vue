@@ -15,11 +15,17 @@ const password = ref('')
 const usernameError = ref('')
 const passwordError = ref('')
 const loading = ref(false)
+const usernameRef = ref()
+const passwordRef = ref()
 const error = ref('')
 
 function validate() {
   usernameError.value = username.value.trim() ? '' : t('login.enter_username')
   passwordError.value = password.value ? '' : t('login.enter_password')
+  focusFirstInvalid([
+    [usernameError.value, usernameRef],
+    [passwordError.value, passwordRef]
+  ])
   return !usernameError.value && !passwordError.value
 }
 
@@ -69,12 +75,14 @@ async function signIn() {
       />
       <form class="space-y-4" novalidate @submit.prevent="signIn">
         <NeTextInput
+          ref="usernameRef"
           v-model="username"
           :label="t('login.username')"
           :invalid-message="usernameError"
           autocomplete="username"
         />
         <NeTextInput
+          ref="passwordRef"
           v-model="password"
           :label="t('login.password')"
           :invalid-message="passwordError"
