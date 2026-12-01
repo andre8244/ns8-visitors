@@ -17,7 +17,7 @@ const labelId = useId()
       tabindex="0"
       :aria-label="t('kiosk.privacy_notice')"
     >
-      <NoticeText :markdown="markdown" />
+      <NoticeText :markdown="markdown" :links="false" />
     </div>
   </section>
 </template>

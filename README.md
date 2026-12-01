@@ -22,9 +22,29 @@ admins read in the Audit log page.
 
 1. In the admin pages, open Tablets and add the tablet: a pairing code
    appears, valid for 10 minutes.
-2. On the tablet, open `https://<host>/kiosk/pair` and enter the code.
-3. Lock the browser on the page with the kiosk mode of the tablet
-   (Guided Access on iPad, screen pinning on Android).
+2. On the tablet, open `https://<host>/kiosk` and add it to the home
+   screen (Share, Add to Home Screen on iPad; Install app or Add to home
+   screen in the menu of Chrome on Android). Open it from its icon: it
+   has no address bar, so visitors cannot type another address.
+3. Enter the code. On iPad, pair from the icon, not from Safari: the app
+   on the home screen keeps its own cookies.
+4. Lock the tablet on the app with its kiosk mode (Guided Access on
+   iPad, screen pinning on Android).
+
+On a Samsung Android tablet:
+
+- Use Chrome, not Samsung Internet: Chrome installs the app full screen
+  and shares its cookies with it.
+- Turn on Settings, Security and privacy, Other security settings, Pin
+  app, with "Ask for PIN before unpinning": without the PIN a visitor
+  can unpin the app. Then pin the app from the recent apps screen.
+- Keep the tablet always on charge: the app keeps the screen on while
+  it is shown, unless battery saving is on. Else the screen turns off
+  after the screen timeout, at most 10 minutes: then turn on "Stay
+  awake" in the Developer options.
+- Turn off notifications and pop-ups, which would cover the app.
+- For a stricter lock, a managed kiosk mode needs Samsung Knox
+  (Knox Configure or Knox Manage, licensed) or a kiosk browser.
 
 The tablet stays paired until an admin revokes it. After a minute without
 touches it goes back to its home page.

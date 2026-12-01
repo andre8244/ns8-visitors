@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons'
-import { useIdle } from '@vueuse/core'
+import { useIdle, useWakeLock } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 
 // Back to the home page after a minute without touches: the next visitor
@@ -11,7 +11,20 @@ const IDLE_MS = 60_000
 const { t, locale } = useI18n()
 const route = useRoute()
 
-useHead({ title: () => t('app.title'), htmlAttrs: { lang: locale } })
+useHead({
+  title: () => t('app.title'),
+  htmlAttrs: { lang: locale },
+  // Added to the home screen, the tablet opens without the address bar
+  link: [
+    { rel: 'manifest', href: '/kiosk.webmanifest' },
+    { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png' }
+  ],
+  meta: [
+    { name: 'mobile-web-app-capable', content: 'yes' },
+    { name: 'apple-mobile-web-app-capable', content: 'yes' },
+    { name: 'apple-mobile-web-app-title', content: () => t('app.title') }
+  ]
+})
 
 const atHome = computed(() => route.path === '/kiosk' || route.path === '/kiosk/pair')
 // The home page greets the visitor in the middle of the screen
@@ -25,6 +38,12 @@ const showMascot = computed(() => (config.value ? config.value.mascot : route.pa
 // Below the content on narrow screens, except on the pages with a form,
 // where it waits in a corner: room for the robot and its bubble
 const mascotRoom = computed(() => showMascot.value && !mascot.value.compact)
+
+// The screen stays on for the next visitor, while the page is shown: the
+// screen of an Android tablet turns off after 10 minutes at most. When the
+// browser refuses, as with battery saving on, the screen turns off as usual
+const wakeLock = useWakeLock()
+onMounted(() => wakeLock.request('screen').catch(() => {}))
 
 const { idle, reset } = useIdle(IDLE_MS)
 watch(idle, (isIdle) => {

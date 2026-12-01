@@ -30,6 +30,14 @@ describe('headers', () => {
     expect(await nonce()).not.toBe(await nonce())
   })
 
+  it('describes the tablet app in the language of the browser', async () => {
+    const manifest = async (language: string) =>
+      (await new Client(server.url, { 'accept-language': language }).get('/kiosk.webmanifest')).data
+    const italian = await manifest('fr;q=0.9,it-IT;q=0.8,en;q=0.5')
+    expect(italian).toMatchObject({ name: 'Registro visitatori', lang: 'it', start_url: '/kiosk', display: 'fullscreen' })
+    expect((await manifest('fr')).name).toBe('Visitor register')
+  })
+
   it('forbids framing and caching of the API', async () => {
     const response = await admin.get('/api/admin/settings')
     expect(response.headers.get('x-frame-options')).toBe('DENY')

@@ -2,8 +2,12 @@
 import MarkdownIt from 'markdown-it'
 
 // headingLevel: the HTML level of a top heading (#) of the text, so its
-// headings follow the ones of the page
-const props = withDefaults(defineProps<{ markdown: string; headingLevel?: number }>(), { headingLevel: 3 })
+// headings follow the ones of the page. links: false on the tablet, where a
+// link would take the visitor out of the register with no way back
+const props = withDefaults(defineProps<{ markdown: string; headingLevel?: number; links?: boolean }>(), {
+  headingLevel: 3,
+  links: true
+})
 
 // html: false escapes any HTML in the text, so v-html shows only the
 // elements generated from Markdown
@@ -18,7 +22,24 @@ md.core.ruler.push('shift_headings', (state) => {
   }
 })
 
-const html = computed(() => md.render(props.markdown))
+// Without links, the text of a link stays, followed by its address when it
+// differs, such as [privacy policy](https://…): the visitor can still read it
+md.renderer.rules.link_open = (tokens, idx, options, env, self) =>
+  env?.plainLinks ? '' : self.renderToken(tokens, idx, options)
+md.renderer.rules.link_close = (tokens, idx, options, env, self) => {
+  if (!env?.plainLinks) return self.renderToken(tokens, idx, options)
+  let open = idx - 1
+  while (open >= 0 && tokens[open]!.type !== 'link_open') open--
+  const href = String(tokens[open]?.attrGet('href') ?? '')
+  const text = tokens
+    .slice(open + 1, idx)
+    .map((token) => token.content)
+    .join('')
+  const address = href.replace(/^mailto:/, '')
+  return text === address || text === href ? '' : ` (${md.utils.escapeHtml(address)})`
+}
+
+const html = computed(() => md.render(props.markdown, { plainLinks: !props.links }))
 </script>
 
 <!-- Text written by the DPO: it can use bold and the other Markdown styles,
@@ -54,6 +75,10 @@ const html = computed(() => md.render(props.markdown))
 .notice-text :deep(ol) {
   list-style: decimal;
   padding-left: 1.5rem;
+}
+.notice-text {
+  /* A long address without links must not widen the box */
+  overflow-wrap: anywhere;
 }
 .notice-text :deep(a) {
   text-decoration: underline;

@@ -60,6 +60,19 @@ html.compact {
 }
 html.kiosk {
   background-color: var(--color-primary-600);
+  /* Shared by many visitors, the tablet only takes touches on its controls:
+     no pull to refresh, no double-tap zoom (pinch zoom stays, for who needs
+     it), no long-press menu to copy or open in a new tab */
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+html.kiosk :is(input, textarea) {
+  -webkit-touch-callout: default;
+  -webkit-user-select: text;
+  user-select: text;
 }
 @theme inline {
   --color-elevation-0: var(--elevation-0);
