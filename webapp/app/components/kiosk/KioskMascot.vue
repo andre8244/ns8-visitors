@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onClickOutside, useIdle, useIntervalFn, useMediaQuery, useTimeoutFn } from '@vueuse/core'
+import { onClickOutside, useIdle, useIntervalFn, useMediaQuery, useNow, useTimeoutFn } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 
 // Prototype of Nova, the Nethesis mascot, drawn by hand in layers so the
@@ -10,6 +10,7 @@ import { useI18n } from 'vue-i18n'
 // - sad: droopy eyes and bent head, next to an error
 // A tap makes it hop, with wide eyes. While the help is open, the light of
 // the antenna stays on and the robot tilts its head towards the bubble.
+// From 1 December to 6 January it wears a Santa hat instead of the antenna.
 export type MascotMood = 'normal' | 'happy' | 'bye' | 'sad'
 
 const props = withDefaults(
@@ -29,6 +30,10 @@ const WAVE_EVERY_MS = { normal: 20_000, bye: 3_000 } as const
 // Any running animation makes the browser draw every frame: without
 // touches the mascot stands still, so the idle tablet draws nothing
 const STILL_AFTER_MS = 2 * 60_000
+// How far the Santa hat rises above the top of the drawing
+const HAT_HEIGHT = 14
+// Room above the head alone: breathing raises it a little
+const BREATH_MARGIN = 5
 
 const { t } = useI18n()
 const { idle } = useIdle(STILL_AFTER_MS)
@@ -39,6 +44,18 @@ const hop = shallowRef(false)
 const helpOpen = shallowRef(false)
 const root = useTemplateRef('root')
 const bubbleId = useId()
+// Checked every hour: the tablet keeps the page open for weeks
+const now = useNow({ scheduler: (update) => useIntervalFn(update, 60 * 60_000) })
+const christmas = computed(() => isChristmasTime(now.value))
+// Only the head, or the whole robot. Taller with the hat, which rises above
+// the head: the drawing keeps its size, as the width does not change
+const viewBox = computed(() => {
+  const top = christmas.value ? -HAT_HEIGHT : 0
+  if (headOnly.value) {
+    return `30 ${top - BREATH_MARGIN} 100 ${96 - top + BREATH_MARGIN}`
+  }
+  return `0 ${top} 160 ${220 - top}`
+})
 
 // Wide screens, as a tablet held landscape, have room beside the content.
 // On the others, on a page with a form, the mascot waits in the top-right
@@ -151,7 +168,7 @@ bubble is wider and may cover the content: it closes at the next touch -->
     >
       <!-- Only the head: the same drawing, framed on the head -->
       <svg
-        :viewBox="headOnly ? '30 0 100 96' : '0 0 160 220'"
+        :viewBox="viewBox"
         :class="[
           'mascot block',
           headOnly ? 'w-14 overflow-hidden' : 'w-28 overflow-visible',
@@ -175,35 +192,39 @@ bubble is wider and may cover the content: it closes at the next touch -->
           <circle cx="94" cy="201" r="2" class="fill-primary-500" />
 
           <g class="upper">
-            <!-- Neck -->
-            <rect x="71" y="90" width="16" height="14" rx="3" class="fill-primary-400" />
+            <!-- Not in the corner, where only the head shows: breathing would
+            raise the neck and the shoulders into the frame -->
+            <template v-if="!headOnly">
+              <!-- Neck -->
+              <rect x="71" y="90" width="16" height="14" rx="3" class="fill-primary-400" />
 
-            <!-- Body, with the logo on the chest -->
-            <rect x="47" y="104" width="72" height="76" rx="10" class="fill-gray-400" />
-            <rect x="42" y="100" width="72" height="76" rx="10" class="fill-gray-200" />
-            <rect x="55" y="116" width="46" height="32" rx="6" class="fill-primary-500" />
-            <rect x="58" y="119" width="40" height="26" rx="4" class="fill-primary-400" />
-            <path d="M70 140 v-8 a7 7 0 0 1 14 0 v8" class="fill-none stroke-white" stroke-width="3.5" stroke-linecap="round" />
-            <path d="M89 123 l-1 5" class="stroke-white" stroke-width="3" stroke-linecap="round" />
+              <!-- Body, with the logo on the chest -->
+              <rect x="47" y="104" width="72" height="76" rx="10" class="fill-gray-400" />
+              <rect x="42" y="100" width="72" height="76" rx="10" class="fill-gray-200" />
+              <rect x="55" y="116" width="46" height="32" rx="6" class="fill-primary-500" />
+              <rect x="58" y="119" width="40" height="26" rx="4" class="fill-primary-400" />
+              <path d="M70 140 v-8 a7 7 0 0 1 14 0 v8" class="fill-none stroke-white" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M89 123 l-1 5" class="stroke-white" stroke-width="3" stroke-linecap="round" />
 
-            <!-- Left arm, the one that waves: towards the content, as the
-            robot stands on the right of the screen -->
-            <g :class="['arm-left', { waving }]">
-              <rect x="31" y="108" width="14" height="46" rx="6" class="fill-gray-300" />
-              <circle cx="38" cy="157" r="6.5" class="fill-primary-400" />
-            </g>
-            <circle cx="40" cy="110" r="7" class="fill-primary-400" />
+              <!-- Left arm, the one that waves: towards the content, as the
+              robot stands on the right of the screen -->
+              <g :class="['arm-left', { waving }]">
+                <rect x="31" y="108" width="14" height="46" rx="6" class="fill-gray-300" />
+                <circle cx="38" cy="157" r="6.5" class="fill-primary-400" />
+              </g>
+              <circle cx="40" cy="110" r="7" class="fill-primary-400" />
 
-            <!-- Right arm -->
-            <g class="arm-right">
-              <rect x="111" y="108" width="14" height="46" rx="6" class="fill-gray-300" />
-              <circle cx="118" cy="157" r="6.5" class="fill-primary-400" />
-            </g>
-            <circle cx="117" cy="110" r="7" class="fill-primary-400" />
+              <!-- Right arm -->
+              <g class="arm-right">
+                <rect x="111" y="108" width="14" height="46" rx="6" class="fill-gray-300" />
+                <circle cx="118" cy="157" r="6.5" class="fill-primary-400" />
+              </g>
+              <circle cx="117" cy="110" r="7" class="fill-primary-400" />
+            </template>
 
             <g class="head">
               <!-- Antenna, it wobbles when the robot lands -->
-              <g class="antenna">
+              <g v-if="!christmas" class="antenna">
                 <rect x="77" y="10" width="3" height="22" rx="1.5" class="fill-gray-500" />
                 <circle cx="78.5" cy="9" r="6" class="antenna-glow fill-primary-300" />
                 <circle cx="78.5" cy="9" r="4.5" class="fill-primary-500" />
@@ -233,6 +254,16 @@ bubble is wider and may cover the content: it closes at the next touch -->
                     <polygon points="81,47 107,47 107,61 81,52" class="fill-gray-800" />
                   </template>
                 </g>
+              </g>
+
+              <!-- Santa hat, on the head: its tip falls to the right, inside
+              the frame of the head alone -->
+              <g v-if="christmas" class="hat">
+                <path d="M42 24 C44 2 72 -14 102 -13 C114 -12 121 -4 122 8 C118 0 110 -2 108 6 L112 24 Z" class="fill-red-600" />
+                <path d="M102 -13 C114 -12 121 -4 122 8 C118 0 110 -2 108 6 L112 24 L100 24 C102 10 104 -2 102 -13 Z" class="fill-red-700" />
+                <rect x="40" y="22" width="86" height="12" rx="6" class="fill-gray-300" />
+                <rect x="35" y="19" width="86" height="12" rx="6" class="fill-white" />
+                <circle cx="122" cy="10" r="6.5" class="fill-white" />
               </g>
             </g>
           </g>
