@@ -68,7 +68,7 @@ watch(idle, (isIdle) => {
       <button
         v-if="!atHome"
         type="button"
-        class="bg-elevation-0 text-primary-700 dark:text-primary-500 focus-visible:ring-offset-primary-600 mb-6 inline-flex items-center gap-2 rounded-md px-4 py-3 font-medium shadow-sm focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:outline-none"
+        class="bg-elevation-0 text-primary-700 dark:text-primary-500 focus-visible:ring-offset-primary-600 mb-4 inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium shadow-sm focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:outline-none"
         @click="navigateTo('/kiosk')"
       >
         <FontAwesomeIcon :icon="faArrowLeft" aria-hidden="true" />
