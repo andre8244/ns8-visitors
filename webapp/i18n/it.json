@@ -450,7 +450,7 @@
       "sorry": "Mi dispiace, si è verificato un errore!",
       "show_help": "Mostra aiuto",
       "help": {
-        "home": "Registra l'ingresso quando arrivi e l'uscita quando te ne vai. Bastano nome, cognome, azienda e una firma.",
+        "home": "Ciao, sono Nova! Registra l'ingresso quando arrivi e l'uscita quando te ne vai. Bastano nome, cognome, azienda e una firma.",
         "visit": "Leggi l'informativa sulla privacy, inserisci nome, cognome e azienda, poi firma con il dito nel riquadro. Il referente è facoltativo.",
         "choose_event": "Oggi ci sono più eventi: tocca quello a cui partecipi.",
         "event_search": "Scrivi almeno {count} lettere del tuo nome o cognome, poi tocca Seleziona accanto al tuo nome. Non sei nell'elenco? Registrati con i tuoi dati.",

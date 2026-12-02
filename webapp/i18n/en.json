@@ -450,7 +450,7 @@
       "sorry": "Sorry, something went wrong!",
       "show_help": "Show help",
       "help": {
-        "home": "Check in when you arrive and check out when you leave. All it takes is your name, last name, company and a signature.",
+        "home": "Hi, I'm Nova! Check in when you arrive and check out when you leave. All it takes is your name, last name, company and a signature.",
         "visit": "Read the privacy notice, enter your first name, last name and company, then sign in the box with your finger. The contact person is optional.",
         "choose_event": "There is more than one event today: tap the one you are attending.",
         "event_search": "Type at least {count} letters of your first or last name, then tap Select next to your name. Not on the list? Check in with your data.",
