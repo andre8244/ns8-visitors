@@ -52,8 +52,8 @@ useMascot(() => {
       <p class="text-lg">{{ t('kiosk.confirm_check_out', { name: fullName(selected), company: selected.company }) }}</p>
       <KioskErrorNotification v-if="error" :title="t('kiosk.cannot_check_out')" :description="error" />
       <div class="flex flex-wrap justify-end gap-3">
-        <NeButton kind="tertiary" size="lg" :disabled="saving" @click="selected = null">{{ t('common.cancel') }}</NeButton>
-        <NeButton kind="primary" size="lg" :loading="saving" :disabled="saving" @click="checkOut">{{ t('kiosk.check_out') }}</NeButton>
+        <NeButton kind="tertiary" size="xl" :disabled="saving" @click="selected = null">{{ t('common.cancel') }}</NeButton>
+        <NeButton kind="primary" size="xl" :loading="saving" :disabled="saving" @click="checkOut">{{ t('kiosk.check_out') }}</NeButton>
       </div>
     </div>
   </KioskPage>

@@ -103,8 +103,8 @@ useMascot(() => {
         <p class="text-lg">{{ t('kiosk.already_signed') }}</p>
         <KioskErrorNotification v-if="error" :title="t('kiosk.cannot_check_in')" :description="error" />
         <div class="flex flex-wrap justify-end gap-3">
-          <NeButton kind="tertiary" size="lg" :disabled="saving" @click="guest = null">{{ t('common.cancel') }}</NeButton>
-          <NeButton kind="primary" size="lg" :loading="saving" :disabled="saving" @click="checkInGuest()">
+          <NeButton kind="tertiary" size="xl" :disabled="saving" @click="guest = null">{{ t('common.cancel') }}</NeButton>
+          <NeButton kind="primary" size="xl" :loading="saving" :disabled="saving" @click="checkInGuest()">
             {{ t('kiosk.check_in') }}
           </NeButton>
         </div>

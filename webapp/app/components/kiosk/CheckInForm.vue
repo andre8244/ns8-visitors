@@ -81,7 +81,7 @@ function submit() {
     <SignaturePad ref="signatureRef" v-model="signature" :label="t('kiosk.signature_label')" :invalid-message="errors.signature" />
     <KioskErrorNotification v-if="error" :title="t('kiosk.cannot_check_in')" :description="error" />
     <div class="flex justify-end">
-      <NeButton type="submit" kind="primary" size="lg" :loading="saving" :disabled="saving">
+      <NeButton type="submit" kind="primary" size="xl" :loading="saving" :disabled="saving">
         {{ t('kiosk.check_in') }}
       </NeButton>
     </div>
