@@ -68,15 +68,14 @@ defineExpose({ focus })
       tabindex="-1"
       :aria-label="label"
     />
-    <div class="mt-2 flex items-center justify-between gap-4">
-      <p v-if="invalidMessage" class="text-sm text-rose-700 dark:text-rose-500">{{ invalidMessage }}</p>
-      <span v-else />
-      <NeButton kind="tertiary" :disabled="!signature" @click="clearPad">
-        <template #prefix>
-          <FontAwesomeIcon :icon="faEraser" aria-hidden="true" />
-        </template>
-        {{ t('kiosk.clear_signature') }}
-      </NeButton>
-    </div>
+    <!-- The error right below the pad, as for the other fields; the button
+    on the left, under the start of the signature -->
+    <p v-if="invalidMessage" class="mt-2 text-sm text-rose-700 dark:text-rose-500">{{ invalidMessage }}</p>
+    <NeButton kind="tertiary" class="mt-2" :disabled="!signature" @click="clearPad">
+      <template #prefix>
+        <FontAwesomeIcon :icon="faEraser" aria-hidden="true" />
+      </template>
+      {{ t('kiosk.clear_signature') }}
+    </NeButton>
   </div>
 </template>
