@@ -66,7 +66,7 @@ async function pair() {
         autocapitalize="characters"
         spellcheck="false"
       />
-      <NeInlineNotification v-if="error" kind="error" :title="t('kiosk.cannot_pair')" :description="error" />
+      <KioskErrorNotification v-if="error" :title="t('kiosk.cannot_pair')" :description="error" />
       <NeButton type="submit" kind="primary" size="lg" :loading="pairing" :disabled="pairing">{{ t('kiosk.pair') }}</NeButton>
     </form>
   </NeCard>

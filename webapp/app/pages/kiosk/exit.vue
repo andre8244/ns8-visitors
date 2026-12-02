@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NeButton, NeInlineNotification } from '@nethesis/vue-components'
+import { NeButton } from '@nethesis/vue-components'
 import { useI18n } from 'vue-i18n'
 import type { NameSearchResult } from '~/components/kiosk/NameSearch.vue'
 
@@ -50,7 +50,7 @@ useMascot(() => {
   <KioskPage v-else-if="selected" :title="t('kiosk.exit_title')">
     <div class="space-y-6">
       <p class="text-lg">{{ t('kiosk.confirm_check_out', { name: fullName(selected), company: selected.company }) }}</p>
-      <NeInlineNotification v-if="error" kind="error" :title="t('kiosk.cannot_check_out')" :description="error" />
+      <KioskErrorNotification v-if="error" :title="t('kiosk.cannot_check_out')" :description="error" />
       <div class="flex flex-wrap justify-end gap-3">
         <NeButton kind="tertiary" size="lg" :disabled="saving" @click="selected = null">{{ t('common.cancel') }}</NeButton>
         <NeButton kind="primary" size="lg" :loading="saving" :disabled="saving" @click="checkOut">{{ t('kiosk.check_out') }}</NeButton>
@@ -58,7 +58,7 @@ useMascot(() => {
     </div>
   </KioskPage>
   <KioskPage v-else :title="t('kiosk.exit_title')">
-    <NeInlineNotification v-if="searchError" kind="error" :title="t('kiosk.cannot_search')" :description="searchError" class="mb-6" />
+    <KioskErrorNotification v-if="searchError" :title="t('kiosk.cannot_search')" :description="searchError" class="mb-6" />
     <NameSearch
       v-model="query"
       :label="t('kiosk.search_your_name')"

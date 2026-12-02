@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NeButton, NeInlineNotification, NeTextInput } from '@nethesis/vue-components'
+import { NeButton, NeTextInput } from '@nethesis/vue-components'
 import { useI18n } from 'vue-i18n'
 
 export type CheckInPerson = { firstName: string; lastName: string; company: string; host: string }
@@ -79,7 +79,7 @@ function submit() {
     <!-- Right above the signature, which acknowledges it -->
     <NoticeBox :markdown="notice" />
     <SignaturePad ref="signatureRef" v-model="signature" :label="t('kiosk.signature_label')" :invalid-message="errors.signature" />
-    <NeInlineNotification v-if="error" kind="error" :title="t('kiosk.cannot_check_in')" :description="error" />
+    <KioskErrorNotification v-if="error" :title="t('kiosk.cannot_check_in')" :description="error" />
     <div class="flex justify-end">
       <NeButton type="submit" kind="primary" size="lg" :loading="saving" :disabled="saving">
         {{ t('kiosk.check_in') }}

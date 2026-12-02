@@ -41,7 +41,7 @@ useMascot(() => ({
     <KioskLanguage v-if="dev" class="fixed top-4 right-4 z-10" />
     <!-- Larger than the h1 of NeHeading: the greeting of the entrance -->
     <h1 class="motion-safe:animate-rise mt-4 mb-10 text-center text-4xl font-medium text-white sm:text-5xl">{{ t('kiosk.welcome') }}</h1>
-    <NeInlineNotification v-if="error" kind="error" :title="t('kiosk.cannot_load')" :description="error" class="mb-6" />
+    <KioskErrorNotification v-if="error" :title="t('kiosk.cannot_load')" :description="error" class="mb-6" />
     <!-- Same shape as the KioskChoice cards, icon in the gray of NeSkeleton.
          Two cards: on most days there is no event -->
     <div v-if="!config && !error" class="space-y-4">

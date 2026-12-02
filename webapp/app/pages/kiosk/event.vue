@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { NeButton, NeInlineNotification } from '@nethesis/vue-components'
+import { NeButton } from '@nethesis/vue-components'
 import { useI18n } from 'vue-i18n'
 import type { CheckInSubmit } from '~/components/kiosk/CheckInForm.vue'
 import type { NameSearchResult } from '~/components/kiosk/NameSearch.vue'
@@ -101,7 +101,7 @@ useMascot(() => {
       />
       <div v-else class="space-y-6">
         <p class="text-lg">{{ t('kiosk.already_signed') }}</p>
-        <NeInlineNotification v-if="error" kind="error" :title="t('kiosk.cannot_check_in')" :description="error" />
+        <KioskErrorNotification v-if="error" :title="t('kiosk.cannot_check_in')" :description="error" />
         <div class="flex flex-wrap justify-end gap-3">
           <NeButton kind="tertiary" size="lg" :disabled="saving" @click="guest = null">{{ t('common.cancel') }}</NeButton>
           <NeButton kind="primary" size="lg" :loading="saving" :disabled="saving" @click="checkInGuest()">
@@ -116,7 +116,7 @@ useMascot(() => {
       </KioskPage>
     <!-- 2. search the name in the guest list -->
     <KioskPage v-else :title="t('kiosk.event_title')" :subtitle="eventName">
-      <NeInlineNotification v-if="searchError" kind="error" :title="t('kiosk.cannot_search')" :description="searchError" class="mb-6" />
+      <KioskErrorNotification v-if="searchError" :title="t('kiosk.cannot_search')" :description="searchError" class="mb-6" />
       <NameSearch
         v-model="query"
         :label="t('kiosk.search_your_name')"

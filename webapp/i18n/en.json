@@ -397,6 +397,7 @@
     "exit_title": "Check out",
     "exit_description": "You are leaving the office.",
     "back_to_start": "Go to start",
+    "reload_page": "Reload page",
     "cannot_load": "Cannot load the page",
     "not_available": "Check-in not available",
     "not_available_description": "Ask the reception to register your visit.",
