@@ -61,7 +61,7 @@ watch(idle, (isIdle) => {
     <main
       :class="[
         'mx-auto max-w-3xl px-6 py-8',
-        { 'flex min-h-screen flex-col justify-center': atStart, 'pb-56 lg:pb-8': mascotRoom }
+        { 'flex min-h-screen flex-col justify-center': atStart, 'pb-56 mascot:pb-8': mascotRoom }
       ]"
     >
       <!-- Custom markup: NeButton has no kind for a colored background -->

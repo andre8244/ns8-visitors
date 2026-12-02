@@ -57,12 +57,13 @@ const viewBox = computed(() => {
   return `0 ${top} 160 ${220 - top}`
 })
 
-// Wide screens, as a tablet held landscape, have room beside the content.
+// Wide screens, as a tablet held landscape, have room beside the content:
+// from the mascot breakpoint of main.css.
 // On the others, on a page with a form, the mascot waits in the top-right
 // corner, far from the buttons and the keyboard at the bottom, with only
 // its head: a tap shows the whole robot with the help, and a touch
 // elsewhere, as on a field, shrinks it again
-const wide = useMediaQuery('(min-width: 1024px)')
+const wide = useMediaQuery('(min-width: 62rem)')
 const small = computed(() => props.compact && !wide.value)
 const headOnly = computed(() => small.value && !helpOpen.value)
 

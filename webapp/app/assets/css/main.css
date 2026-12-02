@@ -23,6 +23,11 @@
   --color-primary-800: var(--color-sky-800);
   --color-primary-900: var(--color-sky-900);
   --color-primary-950: var(--color-sky-950);
+  /* The tablet is wide enough for the whole mascot beside the content: from
+  992px (720px of content, centered, and the 112px robot 16px from the edge,
+  8px apart), as the Galaxy Tab A11 held landscape (1006px). Also in
+  KioskMascot.vue */
+  --breakpoint-mascot: 62rem;
 }
 
 /* Semantic colors of the Nebula Design System, light and dark theme */
