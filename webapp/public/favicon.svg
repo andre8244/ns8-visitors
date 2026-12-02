@@ -1,10 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="12" fill="#4F46E5"/>
-  <!-- Logo of the visitor register: a visitor with a check mark, as checked in -->
-  <!-- person -->
-  <circle cx="56" cy="46" r="18" fill="#FFFFFF"/>
-  <path d="M22 104 a34 30 0 0 1 68 0 z" fill="#FFFFFF"/>
-  <!-- check mark in a circle, cut out of the person -->
-  <circle cx="90" cy="90" r="22" fill="#FFFFFF" stroke="#4F46E5" stroke-width="6"/>
-  <path d="M80 90 l7 7 l13 -14" stroke="#4F46E5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Logo of the visitor register: the head of Nova, the mascot of the
+  tablet, on the color of the tablet pages (sky-600 of Tailwind 4) -->
+  <rect width="128" height="128" rx="12" fill="#0084d1"/>
+  <!-- The head as drawn in the mascot, centered -->
+  <g transform="translate(-16.5 15.5)">
+    <!-- Antenna -->
+    <rect x="77" y="10" width="3" height="22" rx="1.5" fill="#6a7282"/>
+    <circle cx="78.5" cy="9" r="6" fill="#74d4ff"/>
+    <circle cx="78.5" cy="9" r="4.5" fill="#00a6f4"/>
+    <!-- Head, with its shadow, and the screen of the face -->
+    <rect x="39" y="32" width="88" height="62" rx="12" fill="#99a1af"/>
+    <rect x="34" y="28" width="88" height="62" rx="12" fill="#e5e7eb"/>
+    <rect x="54" y="35" width="48" height="3" rx="1.5" fill="#99a1af"/>
+    <rect x="43" y="43" width="70" height="34" rx="9" fill="#1e2939"/>
+    <!-- Eyes -->
+    <circle cx="62" cy="60" r="11" fill="#74d4ff"/>
+    <circle cx="62" cy="60" r="7.5" fill="#00a6f4"/>
+    <circle cx="59" cy="57" r="2.5" fill="#ffffff"/>
+    <circle cx="94" cy="60" r="11" fill="#74d4ff"/>
+    <circle cx="94" cy="60" r="7.5" fill="#00a6f4"/>
+    <circle cx="91" cy="57" r="2.5" fill="#ffffff"/>
+  </g>
 </svg>
