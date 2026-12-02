@@ -3,10 +3,10 @@
 Visitor register for [NethServer 8](https://github.com/NethServer/ns8-core),
 used on a tablet at the office entrance.
 
-- **tablet**: the visitor reads the privacy notice, enters name, surname and
-  company and signs with a finger. Guests of an event, prepared in advance,
-  search their name and sign. The tablet is paired by an admin and can only
-  register check-ins and check-outs.
+- **tablet**: the visitor enters name, surname and company, reads the
+  privacy notice and signs with a finger. Guests of an event, prepared in
+  advance, search their name and sign. The tablet is paired by an admin and
+  can only register check-ins and check-outs.
 - **admin**: members of an LDAP group see a dashboard with the counts of
   visits, events and tablets and the visitors in the office, whose
   check-out the reception can record, and manage events and guest lists,

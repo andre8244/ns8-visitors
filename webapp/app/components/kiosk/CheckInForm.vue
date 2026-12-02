@@ -62,7 +62,6 @@ function submit() {
 
 <template>
   <form class="space-y-8" novalidate @submit.prevent="submit">
-    <NoticeBox :markdown="notice" />
     <div v-if="askPerson" class="grid gap-6 sm:grid-cols-2">
       <NeTextInput ref="firstNameRef" v-model="person.firstName" :label="t('visits.first_name')" :invalid-message="errors.firstName" autocomplete="off" />
       <NeTextInput ref="lastNameRef" v-model="person.lastName" :label="t('visits.last_name')" :invalid-message="errors.lastName" autocomplete="off" />
@@ -77,6 +76,8 @@ function submit() {
         autocomplete="off"
       />
     </div>
+    <!-- Right above the signature, which acknowledges it -->
+    <NoticeBox :markdown="notice" />
     <SignaturePad ref="signatureRef" v-model="signature" :label="t('kiosk.signature_label')" :invalid-message="errors.signature" />
     <NeInlineNotification v-if="error" kind="error" :title="t('kiosk.cannot_check_in')" :description="error" />
     <div class="flex justify-end">
