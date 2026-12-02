@@ -21,7 +21,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div class="space-y-4">
     <NeTextInput
       v-model="query"
       is-search
